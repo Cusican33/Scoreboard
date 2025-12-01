@@ -11,10 +11,21 @@ public class Scoreboard
     }
     public void recordPlay(int points)
     {
-
+        if (points == 0) active = !active;
+        else
+        {
+            if (active) score[0] += points;
+            else score[1] += points;
+        }
     }
     public String getScore()
     {
         String message = String.valueOf(score[0]) + " - " + String.valueOf(score[1]);
+        return message;
+    }
+    public String winner()
+    {
+        if (score[0] > score[1]) return team1;
+        else return team2;
     }
 }
