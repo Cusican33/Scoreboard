@@ -21,11 +21,8 @@ public class Scoreboard
     public String getScore()
     {
         String message = String.valueOf(score[0]) + " - " + String.valueOf(score[1]);
+        if (active) message += " - " + team1;
+        else message += " - " + team2;
         return message;
-    }
-    public String winner()
-    {
-        if (score[0] > score[1]) return team1;
-        else return team2;
     }
 }
